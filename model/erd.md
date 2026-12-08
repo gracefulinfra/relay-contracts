@@ -190,7 +190,7 @@ erDiagram
         uuid lineageId "same for every version of one logical asset"
         int version "1, 2, 3 within a lineage"
         string role "master | rendition | caption | thumbnail | transcript | chapters | artwork"
-        string format "mp3 | aac_m4a | wav | flac | hls_master | hls_media | mp4 | webvtt | srt | podcast_json | podcast_chapters_json | jpeg | png | webp"
+        string format "mp3 | aac_m4a | wav | flac | hls_master | hls_media | mp4 | webvtt | srt | podcast_json | podcast_chapters_json | waveform_json | jpeg | png | webp"
         string mediaType "audio | video | text | image"
         string edition "standard | ad_free | bonus"
         string mime

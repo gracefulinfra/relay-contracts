@@ -514,6 +514,12 @@
         "transcriptionAutoStart": {
           "type": "boolean"
         },
+        "loudnessNormalization": {
+          "type": "boolean"
+        },
+        "aacRendition": {
+          "type": "boolean"
+        },
         "createdAt": {
           "$ref": "#/$defs/timestamp"
         },
@@ -1058,6 +1064,7 @@
             "srt",
             "podcast_json",
             "podcast_chapters_json",
+            "waveform_json",
             "text",
             "jpeg",
             "png",

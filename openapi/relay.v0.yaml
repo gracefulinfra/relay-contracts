@@ -1,7 +1,7 @@
 openapi: 3.1.1
 info:
   title: Relay API
-  version: 0.1.0
+  version: 0.2.0
   summary: Staff and public published-content API for the Relay podcast network platform.
   description: |
     OpenAPI v0 covers the **Phase 1** surface (P0-04): catalog CRUD, resumable uploads, processing
@@ -2834,6 +2834,8 @@ components:
         - copyright
         - requireSeparateApprover
         - transcriptionAutoStart
+        - loudnessNormalization
+        - aacRendition
         - createdAt
         - updatedAt
       properties:
@@ -2873,6 +2875,16 @@ components:
         transcriptionAutoStart:
           description: Start self-hosted transcription automatically when a master is ready (T1).
           type: boolean
+        loudnessNormalization:
+          description: >-
+            When true, audio renditions are normalized to -16 LUFS (stereo) or -19 LUFS (mono), EBU R128.
+            Default false. Applies to masters processed after the change.
+          type: boolean
+        aacRendition:
+          description: >-
+            When true, an AAC 96 kbps M4A rendition is made in addition to the MP3. Default false. Applies
+            to masters processed after the change.
+          type: boolean
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
     ShowCreate:
@@ -2911,6 +2923,8 @@ components:
         copyright: { type: [string, "null"], maxLength: 1000 }
         requireSeparateApprover: { type: boolean }
         transcriptionAutoStart: { type: boolean }
+        loudnessNormalization: { type: boolean }
+        aacRendition: { type: boolean }
     ShowPage:
       type: object
       required: [items, nextCursor]
@@ -3491,6 +3505,7 @@ components:
         - srt
         - podcast_json
         - podcast_chapters_json
+        - waveform_json
         - text
         - jpeg
         - png

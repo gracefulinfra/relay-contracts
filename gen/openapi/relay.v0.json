@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Relay API",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "summary": "Staff and public published-content API for the Relay podcast network platform.",
     "description": "OpenAPI v0 covers the **Phase 1** surface (P0-04): catalog CRUD, resumable uploads, processing\nstatus, transcripts, notes and chapters, approvals and rights, scheduling and publishing, feed\npreview, jobs, the audit-events read API, full export, and the public published-content API.\nPhase 2–3 entities are modelled in `model/erd.md` but have no endpoints yet.\n\n## Conventions\n\n- **Errors** are `application/problem+json` (RFC 9457). `type` is a URI under\n  `https://relay.dev/problems/`, and `code` is a stable machine-readable string.\n  Disallowed state transitions return `409` with type `…/problems/invalid-transition`\n  (`model/state-machines.md`).\n- **Pagination** is cursor-based. List operations take `cursor` and `limit`, and return\n  `{items, nextCursor}`. `nextCursor` is `null` on the last page. Cursors are opaque.\n- **Idempotency.** Every mutating operation (`POST`, `PUT`, `PATCH`, `DELETE`) requires an\n  `Idempotency-Key` header. A replay with the same key and body returns the original response.\n  The same key with a different body returns `409` with type\n  `…/problems/idempotency-key-reused`. Keys are kept for 24 hours.\n- **Optimistic concurrency.** Mutable resources return an `ETag`. `PATCH`, `PUT`, and `DELETE` on\n  them require `If-Match` (`428` if missing, `412` if stale).\n- **Partial updates** use JSON Merge Patch (RFC 7396): an absent field is unchanged, and `null`\n  clears a nullable field.\n- **Identifiers** are lowercase UUIDs, except the episode `guid`, which is an opaque string\n  (ADR 0006). Timestamps are RFC 3339 UTC with `Z`. Durations are integer milliseconds and sizes\n  are integer bytes.\n- **Authorization.** Staff operations use OIDC bearer tokens from the `relay-staff` realm.\n  Authorization lives in the API (decision A9). Each operation declares the minimum actor in\n  `x-relay-authz` (`model/state-machines.md`, \"Actors\"): `staff` (any signed-in staff user),\n  `viewer+`, `producer+`, `editor+` (grants on the operation's show), or `admin`\n  (`networkAdmin`). Operations under `/public` are anonymous and never vary by credentials.\n- **Caching.** Public responses are cacheable and carry no personal data. Staff responses are\n  `Cache-Control: private, no-store`. The two never share cache entries.\n",
     "contact": {
@@ -6610,6 +6610,8 @@
           "copyright",
           "requireSeparateApprover",
           "transcriptionAutoStart",
+          "loudnessNormalization",
+          "aacRendition",
           "createdAt",
           "updatedAt"
         ],
@@ -6703,6 +6705,14 @@
           },
           "transcriptionAutoStart": {
             "description": "Start self-hosted transcription automatically when a master is ready (T1).",
+            "type": "boolean"
+          },
+          "loudnessNormalization": {
+            "description": "When true, audio renditions are normalized to -16 LUFS (stereo) or -19 LUFS (mono), EBU R128. Default false. Applies to masters processed after the change.",
+            "type": "boolean"
+          },
+          "aacRendition": {
+            "description": "When true, an AAC 96 kbps M4A rendition is made in addition to the MP3. Default false. Applies to masters processed after the change.",
             "type": "boolean"
           },
           "createdAt": {
@@ -6819,6 +6829,12 @@
             "type": "boolean"
           },
           "transcriptionAutoStart": {
+            "type": "boolean"
+          },
+          "loudnessNormalization": {
+            "type": "boolean"
+          },
+          "aacRendition": {
             "type": "boolean"
           }
         }
@@ -8229,6 +8245,7 @@
           "srt",
           "podcast_json",
           "podcast_chapters_json",
+          "waveform_json",
           "text",
           "jpeg",
           "png",
