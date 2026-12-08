@@ -142,6 +142,16 @@ releases. The pins live in relay-api `go.mod` (and the Makefile, for sqlc).
 | testcontainers-go (+ `modules/postgres`) | v0.44.0 (`moby/go-archive` raised to v0.3.0 for GO-2026-6253)           | <https://github.com/testcontainers/testcontainers-go/releases> | 2026-09-30 |
 | PostgreSQL test image                    | `postgres:17.11-trixie` (`sha256:d74eeac9…8712ec46f`), as the dev stack | `docker buildx imagetools inspect`                             | 2026-09-30 |
 
+## Media worker audio tools (pinned by P1-06)
+
+Built from source into `relay-media-audio` (`relay-media-workers/Dockerfile`), which checks each tarball's sha256.
+
+| Component            | Pinned                                                                      | Source                                              | Verified   |
+| -------------------- | --------------------------------------------------------------------------- | --------------------------------------------------- | ---------- |
+| FFmpeg               | 9.1 (`sha256:1a4d394a…2433`, release signature checked with the FFmpeg key) | <https://ffmpeg.org/releases/>                      | 2026-12-08 |
+| LAME                 | 3.100 (`sha256:ddfe36ca…da1e`)                                              | <https://sourceforge.net/projects/lame/files/lame/> | 2026-12-08 |
+| Alpine (build stage) | `alpine:3.24` (`sha256:f59abe65…c71bf`)                                     | `docker buildx imagetools inspect`                  | 2026-12-08 |
+
 ## Platform components (not yet pinned)
 
 These are the `01-CONVENTIONS.md` baselines. They are **unverified** until the prompt that deploys them
