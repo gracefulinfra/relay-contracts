@@ -1808,6 +1808,10 @@ export interface components {
       requireSeparateApprover: boolean;
       /** @description Start self-hosted transcription automatically when a master is ready (T1). */
       transcriptionAutoStart: boolean;
+      /** @description When true, audio renditions are normalized to -16 LUFS (stereo) or -19 LUFS (mono), EBU R128. Default false. Applies to masters processed after the change. */
+      loudnessNormalization: boolean;
+      /** @description When true, an AAC 96 kbps M4A rendition is made in addition to the MP3. Default false. Applies to masters processed after the change. */
+      aacRendition: boolean;
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
@@ -1838,6 +1842,8 @@ export interface components {
       copyright?: string | null;
       requireSeparateApprover?: boolean;
       transcriptionAutoStart?: boolean;
+      loudnessNormalization?: boolean;
+      aacRendition?: boolean;
     };
     ShowPage: {
       items: components["schemas"]["Show"][];
@@ -2254,6 +2260,7 @@ export interface components {
       | "srt"
       | "podcast_json"
       | "podcast_chapters_json"
+      | "waveform_json"
       | "text"
       | "jpeg"
       | "png"
